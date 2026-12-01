@@ -108,8 +108,7 @@
               "sms",
               "telegram",
               "slack",
-              "discord",
-              ""
+              "discord"
             ]
           },
           "instruction": {
@@ -142,8 +141,7 @@
               "sms",
               "telegram",
               "slack",
-              "discord",
-              ""
+              "discord"
             ]
           },
           "instruction": {
@@ -375,8 +373,7 @@
             "type": "string",
             "enum": [
               "true",
-              "false",
-              ""
+              "false"
             ]
           },
           "automation_id": {
@@ -390,8 +387,7 @@
               "telegram",
               "slack",
               "discord",
-              "none",
-              ""
+              "none"
             ]
           },
           "instruction": {
@@ -423,8 +419,7 @@
             "type": "string",
             "enum": [
               "true",
-              "false",
-              ""
+              "false"
             ]
           },
           "automation_id": {
@@ -438,8 +433,7 @@
               "telegram",
               "slack",
               "discord",
-              "none",
-              ""
+              "none"
             ]
           },
           "instruction": {
@@ -725,7 +719,6 @@
           "provider": {
             "type": "string",
             "enum": [
-              "",
               "openai",
               "google"
             ]
@@ -1132,7 +1125,6 @@
           "provider": {
             "type": "string",
             "enum": [
-              "",
               "openai",
               "google"
             ]
@@ -1199,14 +1191,7 @@
             "type": "string"
           },
           "voice": {
-            "type": "string",
-            "enum": [
-              "ara",
-              "eve",
-              "leo",
-              "rex",
-              "sal"
-            ]
+            "type": "string"
           },
           "voice_sample_path": {
             "type": "string"
@@ -1228,7 +1213,6 @@
           "aspect_ratio": {
             "type": "string",
             "enum": [
-              "",
               "1:1",
               "16:9",
               "9:16",
@@ -1534,8 +1518,7 @@
             "type": "string",
             "enum": [
               "true",
-              "false",
-              ""
+              "false"
             ]
           },
           "price_level": {
@@ -1617,8 +1600,7 @@
             "type": "string",
             "enum": [
               "true",
-              "false",
-              ""
+              "false"
             ]
           },
           "site_path": {
@@ -1678,8 +1660,7 @@
             "type": "string",
             "enum": [
               "true",
-              "false",
-              ""
+              "false"
             ]
           }
         },
@@ -1737,8 +1718,7 @@
             "type": "string",
             "enum": [
               "true",
-              "false",
-              ""
+              "false"
             ]
           },
           "workdir": {
@@ -2042,8 +2022,7 @@
             "enum": [
               "true",
               "false",
-              "default",
-              ""
+              "default"
             ]
           },
           "og_image_url": {
@@ -2080,8 +2059,7 @@
             "type": "string",
             "enum": [
               "true",
-              "false",
-              ""
+              "false"
             ]
           },
           "entrypoint": {
@@ -2102,16 +2080,14 @@
             "enum": [
               "http",
               "tcp",
-              "process",
-              ""
+              "process"
             ]
           },
           "public": {
             "type": "string",
             "enum": [
               "true",
-              "false",
-              ""
+              "false"
             ]
           },
           "service_id": {

@@ -32,14 +32,14 @@ export interface CopyFileArgs {
 }
 
 export interface CreateAgentArgs {
-    delivery_method?: "email" | "sms" | "telegram" | "slack" | "discord" | "";
+    delivery_method?: "email" | "sms" | "telegram" | "slack" | "discord";
     instruction: string;
     model?: string;
     rrule: string;
 }
 
 export interface CreateAutomationArgs {
-    delivery_method?: "email" | "sms" | "telegram" | "slack" | "discord" | "";
+    delivery_method?: "email" | "sms" | "telegram" | "slack" | "discord";
     instruction: string;
     model?: string;
     rrule: string;
@@ -100,18 +100,18 @@ export interface DeleteUserServiceArgs {
 }
 
 export interface EditAgentArgs {
-    active?: "true" | "false" | "";
+    active?: "true" | "false";
     automation_id: string;
-    delivery_method?: "email" | "sms" | "telegram" | "slack" | "discord" | "none" | "";
+    delivery_method?: "email" | "sms" | "telegram" | "slack" | "discord" | "none";
     instruction?: string;
     model?: string;
     rrule?: string;
 }
 
 export interface EditAutomationArgs {
-    active?: "true" | "false" | "";
+    active?: "true" | "false";
     automation_id: string;
-    delivery_method?: "email" | "sms" | "telegram" | "slack" | "discord" | "none" | "";
+    delivery_method?: "email" | "sms" | "telegram" | "slack" | "discord" | "none";
     instruction?: string;
     model?: string;
     rrule?: string;
@@ -198,7 +198,7 @@ export interface EditImageArgs {
     model?: string;
     n?: number;
     prompt: string;
-    provider?: "" | "openai" | "google";
+    provider?: "openai" | "google";
     quality?: string;
     reference_filepaths?: string[] | null;
     size?: string;
@@ -342,7 +342,7 @@ export interface GenerateImageArgs {
     n?: number;
     output_dir?: string;
     prompt: string;
-    provider?: "" | "openai" | "google";
+    provider?: "openai" | "google";
     quality?: string;
     reference_filepaths?: string[] | null;
     size?: string;
@@ -357,12 +357,12 @@ export interface GenerateSpeechArgs {
     output_dir?: string;
     speed?: number;
     text: string;
-    voice?: "ara" | "eve" | "leo" | "rex" | "sal";
+    voice?: string;
     voice_sample_path?: string;
 }
 
 export interface GenerateVideoArgs {
-    aspect_ratio?: "" | "1:1" | "16:9" | "9:16" | "4:3" | "3:4" | "3:2" | "2:3";
+    aspect_ratio?: "1:1" | "16:9" | "9:16" | "4:3" | "3:4" | "3:2" | "2:3";
     duration_seconds?: number;
     end_frame_path?: string;
     file_stem?: string;
@@ -451,7 +451,7 @@ export interface MapsSearchArgs {
     language?: string;
     location?: string;
     min_rating?: number;
-    open_now?: "true" | "false" | "";
+    open_now?: "true" | "false";
     price_level?: string;
     /**
      * Natural language prompt describing what to find on Google Maps.
@@ -474,7 +474,7 @@ export interface ProxyLocalServiceArgs {
 }
 
 export interface PublishSiteArgs {
-    public?: "true" | "false" | "";
+    public?: "true" | "false";
     site_path: string;
 }
 
@@ -490,7 +490,7 @@ export interface ReadFileArgs {
 
 export interface ReadWebpageArgs {
     url: string;
-    use_browser?: "true" | "false" | "";
+    use_browser?: "true" | "false";
 }
 
 export interface RedoSpaceRouteArgs {
@@ -508,7 +508,7 @@ export interface RegisterUserServiceArgs {
     label: string;
     local_port?: number;
     mode: "http" | "tcp" | "process";
-    public?: "true" | "false" | "";
+    public?: "true" | "false";
     workdir?: string;
 }
 
@@ -630,7 +630,7 @@ export interface UpdateSpaceSettingsArgs {
     /**
      * "true" adds noindex/nofollow; "false" removes it; "default"
      */
-    noindex?: "true" | "false" | "default" | "";
+    noindex?: "true" | "false" | "default";
     /**
      * Asset path for OG image (e.g. "/assets/og.png"). Must
      */
@@ -654,15 +654,15 @@ export interface UpdateSpaceSettingsArgs {
 }
 
 export interface UpdateUserServiceArgs {
-    enabled?: "true" | "false" | "";
+    enabled?: "true" | "false";
     entrypoint?: string;
     env_vars?: {
         [k: string]: unknown;
         };
     label?: string;
     local_port?: number;
-    mode?: "http" | "tcp" | "process" | "";
-    public?: "true" | "false" | "";
+    mode?: "http" | "tcp" | "process";
+    public?: "true" | "false";
     service_id: string;
     workdir?: string;
 }
