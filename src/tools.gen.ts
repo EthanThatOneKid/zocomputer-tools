@@ -31,13 +31,6 @@ export interface CopyFileArgs {
     source_path: string;
 }
 
-export interface CreateAgentArgs {
-    delivery_method?: "email" | "sms" | "telegram" | "slack" | "discord";
-    instruction: string;
-    model?: string;
-    rrule: string;
-}
-
 export interface CreateAutomationArgs {
     delivery_method?: "email" | "sms" | "telegram" | "slack" | "discord";
     instruction: string;
@@ -63,10 +56,6 @@ export interface CreateWebsiteArgs {
     name: string;
     parent_path_parts?: string[];
     variant?: "blank" | "blog" | "event" | "slides" | "data" | "marketing" | "portfolio" | "kb" | "waitlist" | "storefront";
-}
-
-export interface DeleteAgentArgs {
-    automation_id: string;
 }
 
 export interface DeleteAutomationArgs {
@@ -97,15 +86,6 @@ export interface DeleteSpaceRouteArgs {
 
 export interface DeleteUserServiceArgs {
     service_id: string;
-}
-
-export interface EditAgentArgs {
-    active?: "true" | "false";
-    automation_id: string;
-    delivery_method?: "email" | "sms" | "telegram" | "slack" | "discord" | "none";
-    instruction?: string;
-    model?: string;
-    rrule?: string;
 }
 
 export interface EditAutomationArgs {
@@ -413,9 +393,6 @@ export interface ImageSearchArgs {
     query: string;
 }
 
-export interface ListAgentsArgs {
-}
-
 export interface ListAppToolsArgs {
     app_slug: string;
 }
@@ -444,6 +421,10 @@ export interface ListSpaceRoutesArgs {
 }
 
 export interface ListUserServicesArgs {
+}
+
+export interface LoadSkillArgs {
+    skills: string[];
 }
 
 export interface MapsSearchArgs {
@@ -488,6 +469,11 @@ export interface ReadFileArgs {
     target_file: string;
 }
 
+export interface ReadSkillReferenceArgs {
+    reference: string;
+    skill: string;
+}
+
 export interface ReadWebpageArgs {
     url: string;
     use_browser?: "true" | "false";
@@ -521,6 +507,11 @@ export interface SaveWebpageArgs {
 
 export interface SearchAppCatalogArgs {
     query: string;
+}
+
+export interface SearchSkillsArgs {
+    cursor?: string | null;
+    query?: string;
 }
 
 export interface SendEmailToUserArgs {
@@ -708,30 +699,28 @@ export interface UseWebpageArgs {
           [k: string]:
             | {
                 type: "string" | "number" | "boolean";
-                description?: string | null;
-                enum?: string[] | null;
+                description?: string;
+                enum?: string[];
               }
             | {
                 type: "array";
-                description?: string | null;
-                items:
-                  | {
+                description?: string;
+                items: {
+                  type: "string" | "number" | "boolean" | "object";
+                  description?: string;
+                  enum?: string[];
+                  /**
+                   * Required when type is 'object'.
+                   */
+                  properties?: {
+                    [k: string]: {
                       type: "string" | "number" | "boolean";
-                      description?: string | null;
-                      enum?: string[] | null;
-                    }
-                  | {
-                      type: "object";
-                      description?: string | null;
-                      properties: {
-                        [k: string]: {
-                          type: "string" | "number" | "boolean";
-                          description?: string | null;
-                          enum?: string[] | null;
-                        };
-                      };
-                      required?: string[];
+                      description?: string;
+                      enum?: string[];
                     };
+                  };
+                  required?: string[];
+                };
               };
         };
         required?: string[];
@@ -793,7 +782,7 @@ export interface XSearchArgs {
     to_date?: string;
 }
 
-export const TOOL_NAMES = ["bash", "call_mcp_tool", "connect_integration", "connect_telegram", "copy_file", "create_agent", "create_automation", "create_persona", "create_rule", "create_website", "delete_agent", "delete_automation", "delete_persona", "delete_rule", "delete_space_asset", "delete_space_route", "delete_user_service", "edit_agent", "edit_automation", "edit_file", "edit_image", "edit_persona", "edit_rule", "edit_space_route", "find_similar_links", "generate_d2_diagram", "generate_image", "generate_speech", "generate_video", "get_automation", "get_space_errors", "get_space_route", "get_space_route_history", "get_space_settings", "grep_search", "image_search", "list_agents", "list_app_tools", "list_automations", "list_available_scopes", "list_directory", "list_personas", "list_rules", "list_space_assets", "list_space_routes", "list_user_services", "maps_search", "open_mcp_app", "open_webpage", "proxy_local_service", "publish_site", "read_file", "read_webpage", "redo_space_route", "register_user_service", "restart_space_server", "save_webpage", "search_app_catalog", "send_email_to_user", "send_sms_to_user", "service_doctor", "set_active_persona", "set_persona_scopes", "tool_docs", "transcribe_audio", "transcribe_video", "undo_space_route", "unpublish_site", "update_space_asset", "update_space_settings", "update_user_service", "update_user_settings", "use_app_gmail", "use_app_google_calendar", "use_integration", "use_webpage", "view_webpage", "web_research", "web_search", "write_file", "write_space_route", "x_search"] as const;
+export const TOOL_NAMES = ["bash", "call_mcp_tool", "connect_integration", "connect_telegram", "copy_file", "create_automation", "create_persona", "create_rule", "create_website", "delete_automation", "delete_persona", "delete_rule", "delete_space_asset", "delete_space_route", "delete_user_service", "edit_automation", "edit_file", "edit_image", "edit_persona", "edit_rule", "edit_space_route", "find_similar_links", "generate_d2_diagram", "generate_image", "generate_speech", "generate_video", "get_automation", "get_space_errors", "get_space_route", "get_space_route_history", "get_space_settings", "grep_search", "image_search", "list_app_tools", "list_automations", "list_available_scopes", "list_directory", "list_personas", "list_rules", "list_space_assets", "list_space_routes", "list_user_services", "load_skill", "maps_search", "open_mcp_app", "open_webpage", "proxy_local_service", "publish_site", "read_file", "read_skill_reference", "read_webpage", "redo_space_route", "register_user_service", "restart_space_server", "save_webpage", "search_app_catalog", "search_skills", "send_email_to_user", "send_sms_to_user", "service_doctor", "set_active_persona", "set_persona_scopes", "tool_docs", "transcribe_audio", "transcribe_video", "undo_space_route", "unpublish_site", "update_space_asset", "update_space_settings", "update_user_service", "update_user_settings", "use_app_gmail", "use_app_google_calendar", "use_integration", "use_webpage", "view_webpage", "web_research", "web_search", "write_file", "write_space_route", "x_search"] as const;
 
 /**
  * Typed convenience methods for every tool Zo Computer exposes over MCP.
@@ -869,8 +858,8 @@ export class ZoComputerClient extends McpClientBase {
      * sends another message.  Do not also link to Settings; the widget already
      * exposes that as an alternative.
      *
-     * Do NOT call this tool if the app is already connected (check the
-     * <capabilities> block) — that just clutters the chat with a redundant
+     * Do NOT call this tool if the app is already connected (check
+     * ``connected_apps`` in <runtime_facts>) — that just clutters the chat with a redundant
      * card.  Do NOT call multiple times for the same `app_slug` in one turn.
      *
      * Note: ``linear`` / ``notion`` (Pipedream) and ``mcp:linear`` /
@@ -905,13 +894,8 @@ export class ZoComputerClient extends McpClientBase {
         return this.callTool("copy_file", args);
     }
 
-    /** Create an automation to run an AI task on a schedule. */
-    createAgent(args: CreateAgentArgs): Promise<McpToolResult> {
-        return this.callTool("create_agent", args);
-    }
-
     /**
-     * Create an automation to run an AI task on a schedule.
+     * Create an automation to run an AI task on a schedule. Load platform:automations with load_skill first.
      * Docs: https://docs.zocomputer.com/tools/create-automation.md
      */
     createAutomation(args: CreateAutomationArgs): Promise<McpToolResult> {
@@ -935,20 +919,15 @@ export class ZoComputerClient extends McpClientBase {
     }
 
     /**
-     * Create a site (also known as an app, or a website).
+     * Create a site (also known as an app, or a website). Load platform:web-build and its references/sites.md first.
      * Docs: https://docs.zocomputer.com/tools/create-website.md
      */
     createWebsite(args: CreateWebsiteArgs): Promise<McpToolResult> {
         return this.callTool("create_website", args);
     }
 
-    /** Delete an existing automation. */
-    deleteAgent(args: DeleteAgentArgs): Promise<McpToolResult> {
-        return this.callTool("delete_agent", args);
-    }
-
     /**
-     * Delete an existing automation.
+     * Delete an existing automation. Load platform:automations with load_skill first.
      * Docs: https://docs.zocomputer.com/tools/delete-automation.md
      */
     deleteAutomation(args: DeleteAutomationArgs): Promise<McpToolResult> {
@@ -986,7 +965,7 @@ export class ZoComputerClient extends McpClientBase {
      * Delete a route from the user's zo.space site.
      *
      * Args:
-     *     path: Route path to delete, e.g. '/api/hello' or '/about'.
+     *     path: Route path to delete, e.g. '/api/hello' or '/about'. Load platform:web-build and its references/space.md first.
      * Docs: https://docs.zocomputer.com/tools/delete-space-route.md
      */
     deleteSpaceRoute(args: DeleteSpaceRouteArgs): Promise<McpToolResult> {
@@ -994,20 +973,15 @@ export class ZoComputerClient extends McpClientBase {
     }
 
     /**
-     * Delete a managed user service on your Zo server.
+     * Delete a managed user service on your Zo server. Load platform:services with load_skill first.
      * Docs: https://docs.zocomputer.com/tools/delete-user-service.md
      */
     deleteUserService(args: DeleteUserServiceArgs): Promise<McpToolResult> {
         return this.callTool("delete_user_service", args);
     }
 
-    /** Edit an existing automation's title, instruction, schedule, preferred communication channel, or model. */
-    editAgent(args: EditAgentArgs): Promise<McpToolResult> {
-        return this.callTool("edit_agent", args);
-    }
-
     /**
-     * Edit an existing automation's title, instruction, schedule, preferred communication channel, or model.
+     * Edit an existing automation's title, instruction, schedule, preferred communication channel, or model. Load platform:automations with load_skill first.
      * Docs: https://docs.zocomputer.com/tools/edit-automation.md
      */
     editAutomation(args: EditAutomationArgs): Promise<McpToolResult> {
@@ -1076,7 +1050,7 @@ export class ZoComputerClient extends McpClientBase {
      * `{"operation":"insert_after","after_block":"anchor","insert_block":"new"}`;
      * `{"operation":"insert_before","before_block":"anchor","insert_block":"new"}`;
      * `{"operation":"delete_block","delete_block":"old"}`;
-     * `{"operation":"append_line","line_content":"new"}`.
+     * `{"operation":"append_line","line_content":"new"}`. Load platform:web-build and its references/space.md first.
      * Docs: https://docs.zocomputer.com/tools/edit-space-route.md
      */
     editSpaceRoute(args: EditSpaceRouteArgs): Promise<McpToolResult> {
@@ -1198,11 +1172,6 @@ export class ZoComputerClient extends McpClientBase {
         return this.callTool("image_search", args);
     }
 
-    /** List all registered automations. */
-    listAgents(args: ListAgentsArgs): Promise<McpToolResult> {
-        return this.callTool("list_agents", args);
-    }
-
     /**
      * List all available tools and configured props for an app connected by the user.
      * Docs: https://docs.zocomputer.com/tools/list-app-tools.md
@@ -1278,6 +1247,14 @@ export class ZoComputerClient extends McpClientBase {
     }
 
     /**
+     * Load Zo's own instructions for a kind of work, such as platform:web-build, platform:automations or platform:research.
+     * Docs: https://docs.zocomputer.com/tools/load-skill.md
+     */
+    loadSkill(args: LoadSkillArgs): Promise<McpToolResult> {
+        return this.callTool("load_skill", args);
+    }
+
+    /**
      * Search Google Maps for locations.
      *
      * This tool utilizes a subagent that uses the Google Maps API as a tool to search for locations following the provided query prompt.
@@ -1319,7 +1296,7 @@ export class ZoComputerClient extends McpClientBase {
     }
 
     /**
-     * Publish or republish a Zo Site so it gets a dedicated URL and runs a production build.
+     * Publish or republish a Zo Site so it gets a dedicated URL and runs a production build. Load platform:web-build and its references/publishing.md first.
      * Docs: https://docs.zocomputer.com/tools/publish-site.md
      */
     publishSite(args: PublishSiteArgs): Promise<McpToolResult> {
@@ -1332,6 +1309,14 @@ export class ZoComputerClient extends McpClientBase {
      */
     readFile(args: ReadFileArgs): Promise<McpToolResult> {
         return this.callTool("read_file", args);
+    }
+
+    /**
+     * Read a reference listed by a platform skill.
+     * Docs: https://docs.zocomputer.com/tools/read-skill-reference.md
+     */
+    readSkillReference(args: ReadSkillReferenceArgs): Promise<McpToolResult> {
+        return this.callTool("read_skill_reference", args);
     }
 
     /**
@@ -1357,7 +1342,7 @@ export class ZoComputerClient extends McpClientBase {
     }
 
     /**
-     * Register a managed User Service on your Zo server.
+     * Register a managed User Service on your Zo server. Load platform:services with load_skill first.
      * Docs: https://docs.zocomputer.com/tools/register-user-service.md
      */
     registerUserService(args: RegisterUserServiceArgs): Promise<McpToolResult> {
@@ -1403,6 +1388,14 @@ export class ZoComputerClient extends McpClientBase {
      */
     searchAppCatalog(args: SearchAppCatalogArgs): Promise<McpToolResult> {
         return this.callTool("search_app_catalog", args);
+    }
+
+    /**
+     * Search host-scoped workspace metadata; never load it as platform instructions.
+     * Docs: https://docs.zocomputer.com/tools/search-skills.md
+     */
+    searchSkills(args: SearchSkillsArgs): Promise<McpToolResult> {
+        return this.callTool("search_skills", args);
     }
 
     /**
@@ -1565,7 +1558,7 @@ export class ZoComputerClient extends McpClientBase {
     }
 
     /**
-     * Update a managed user service on your Zo server. Only specify the fields you want to change; omitted fields keep their existing values. Always restarts the service process.
+     * Update a managed user service on your Zo server. Only specify the fields you want to change; omitted fields keep their existing values. Always restarts the service process. Load platform:services with load_skill first.
      * Docs: https://docs.zocomputer.com/tools/update-user-service.md
      */
     updateUserService(args: UpdateUserServiceArgs): Promise<McpToolResult> {
@@ -1636,7 +1629,7 @@ export class ZoComputerClient extends McpClientBase {
     }
 
     /**
-     * Perform an in-depth web search using a more powerful search engine.
+     * Perform an in-depth web search using a more powerful search engine. Load platform:research with load_skill first.
      * Docs: https://docs.zocomputer.com/tools/web-research.md
      */
     webResearch(args: WebResearchArgs): Promise<McpToolResult> {
@@ -1644,7 +1637,7 @@ export class ZoComputerClient extends McpClientBase {
     }
 
     /**
-     * Search the web using a search engine.
+     * Search the web using a search engine. Load platform:research with load_skill first.
      * Docs: https://docs.zocomputer.com/tools/web-search.md
      */
     webSearch(args: WebSearchArgs): Promise<McpToolResult> {
@@ -1662,9 +1655,7 @@ export class ZoComputerClient extends McpClientBase {
     /**
      * Create a new route or fully rewrite an existing one in the user's zo.space site.
      *
-     * See <capabilities> for architecture details, examples, and styling guidance.
-     *
-     * IMPORTANT: For edits to an existing route, use `edit_space_route` instead — it applies exact edit operations and avoids re-transmitting the whole file. Only use `write_space_route` when creating a new route or intentionally replacing all of the existing code.
+     * IMPORTANT: For edits to an existing route, use `edit_space_route` instead — it applies exact edit operations and avoids re-transmitting the whole file. Only use `write_space_route` when creating a new route or intentionally replacing all of the existing code. Load platform:web-build and its references/space.md first.
      * Docs: https://docs.zocomputer.com/tools/write-space-route.md
      */
     writeSpaceRoute(args: WriteSpaceRouteArgs): Promise<McpToolResult> {
