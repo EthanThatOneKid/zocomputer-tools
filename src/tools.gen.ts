@@ -1109,6 +1109,7 @@ export class ZoComputerClient extends McpClientBase {
      * Get recent errors from the user's zo.space routes.
      *
      * Errors are logged when routes fail to load, build, or execute.
+     * A `sync` error means the space couldn't load its saved routes: restart_space_server loads them again.
      * Also includes recent stderr output from the server.
      * Use this to debug issues with space routes.
      * Docs: https://docs.zocomputer.com/tools/get-space-errors.md
@@ -1350,9 +1351,9 @@ export class ZoComputerClient extends McpClientBase {
     }
 
     /**
-     * Stop zo.space, clean-install dependencies, rebuild, and start it again.
+     * Stop zo.space, clean-install dependencies, load the saved routes, rebuild, and start it again.
      *
-     * Use when the space is crash-looping, serving stale content, or has corrupted dependencies.
+     * Use when the space couldn't load its routes, is crash-looping, serving stale content, or has corrupted dependencies.
      *
      * Args: (none)
      * Docs: https://docs.zocomputer.com/tools/restart-space-server.md
